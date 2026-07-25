@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff5a1f">
+  <title>Move Your Way — Pick Your Move</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Move Your Way home">
+      <span class="swoosh" aria-hidden="true">✓</span>
+      <span>MOVE<br>YOUR WAY</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#about">What is it?</a>
+      <a href="#missions">Missions</a>
+      <a href="#moves">Pick a move</a>
+      <a href="#signup">Sign up</a>
+    </nav>
+    <button class="sound-btn" id="soundBtn" aria-pressed="false" aria-label="Toggle game sounds">SOUND: OFF</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span>PLAYER 01</span><span>SUMMER MODE</span></div>
+        <h1>HOW DO<br>YOU <em>MOVE?</em></h1>
+        <p class="hero-intro">No tryouts. No scoreboards. Just choose a move, press play, and make it yours.</p>
+        <a class="cta" href="#moves">CHOOSE YOUR MOVE <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="Animated game controller character">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="burst">MOVE!</div>
+        <div class="controller">
+          <div class="dpad"><i></i><i></i></div>
+          <div class="buttons"><i></i><i></i><i></i></div>
+          <div class="face">•‿•</div>
+        </div>
+        <span class="sticker sticker-1">+10</span>
+        <span class="sticker sticker-2">★</span>
+        <span class="sticker sticker-3">GO!</span>
+      </div>
+      <div class="scroll-hint">SCROLL TO START <span>↘</span></div>
+    </section>
+
+    <section class="about section-pad" id="about">
+      <div class="section-label">00 / WHAT IS MOVE YOUR WAY?</div>
+      <div class="about-grid">
+        <h2>YOUR BODY.<br>YOUR RULES.<br><span>YOUR MOVE.</span></h2>
+        <div class="about-copy">
+          <p class="big-copy">Move Your Way is a game where every kind of movement counts.</p>
+          <p>You do not have to be sporty, join a team, or be the fastest. Pick something that sounds fun, complete the mini-quest, and earn your win. Dance, walk, stretch, play, wiggle, or invent a move nobody has seen before.</p>
+          <a class="mini-cta" href="#moves">FIND YOUR MOVE →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="missions section-pad" id="missions">
+      <div class="section-label">01 / HAPPENING NOW</div>
+      <div class="mission-heading">
+        <h2>LIVE<br>MISSIONS</h2>
+        <p>Quick challenges. Zero pressure.<br>Jump in wherever you are.</p>
+      </div>
+      <div class="mission-grid">
+        <article class="mission-card lime">
+          <div class="mission-meta"><span>⚡ LIVE NOW</span><span>08:42 LEFT</span></div>
+          <div class="mission-icon">♬</div>
+          <h3>THE 10-MINUTE<br>DANCE BREAK</h3>
+          <p>Pick one song. Move until it ends. Repeat if the beat wins.</p>
+          <button class="join-btn" data-mission="Dance Break">JOIN MISSION <span>→</span></button>
+        </article>
+        <article class="mission-card purple">
+          <div class="mission-meta"><span>● STARTS AT 4PM</span><span>FRIDAY</span></div>
+          <div class="mission-icon">⌁</div>
+          <h3>NEIGHBORHOOD<br>QUEST</h3>
+          <p>Find 5 red things, 3 weird shadows, and the best jumping spot.</p>
+          <button class="join-btn" data-mission="Neighborhood Quest">SET REMINDER <span>＋</span></button>
+        </article>
+        <article class="mission-card orange">
+          <div class="mission-meta"><span>∞ ANYTIME</span><span>SOLO / SQUAD</span></div>
+          <div class="mission-icon">◉</div>
+          <h3>FLOOR IS<br>LAVA: IRL</h3>
+          <p>Cross a room without touching the floor. Cushions are power-ups.</p>
+          <button class="join-btn" data-mission="Floor Is Lava">START NOW <span>→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section class="moves section-pad" id="moves">
+      <div class="section-label">02 / CHARACTER SELECT</div>
+      <div class="moves-heading">
+        <h2>PICK YOUR<br><span>OWN MOVE.</span></h2>
+        <p>Every move counts. Yes, even that one.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter activities by energy level">
+        <button class="filter active" data-filter="all">ALL MOVES <b>32</b></button>
+        <button class="filter" data-filter="ultra">ULTRA ACTIVE <b>8</b></button>
+        <button class="filter" data-filter="active">ACTIVE <b>8</b></button>
+        <button class="filter" data-filter="kinda">KINDA ACTIVE <b>8</b></button>
+        <button class="filter" data-filter="lazy">LAZY-ish <b>8</b></button>
+      </div>
+      <div class="activity-grid" id="activityGrid"></div>
+      <div class="no-results" id="noResults" hidden>No moves here yet. Try another level!</div>
+    </section>
+
+    <section class="randomizer section-pad">
+      <div>
+        <div class="section-label">CAN'T DECIDE?</div>
+        <h2>LET THE GAME<br>CHOOSE.</h2>
+      </div>
+      <button class="random-btn" id="randomBtn"><span>?</span> RANDOM MOVE</button>
+    </section>
+
+    <section class="signup section-pad" id="signup">
+      <div class="signup-intro">
+        <div class="section-label">03 / JOIN THE NEXT MOVE</div>
+        <h2>WANT TO<br><span>GO?</span></h2>
+        <p>Fill this in to save your spot. A parent or guardian should complete the contact details.</p>
+        <div class="signup-badge">FREE TO JOIN<br>ALL MOVES WELCOME</div>
+      </div>
+      <form class="signup-form" id="signupForm">
+        <label><span>PLAYER NAME</span><input type="text" name="playerName" placeholder="Your name" required></label>
+        <label><span>AGE GROUP</span><select name="ageGroup" required><option value="">Choose one</option><option>6–8</option><option>9–11</option><option>12–14</option><option>15–17</option></select></label>
+        <label class="wide"><span>PARENT / GUARDIAN EMAIL</span><input type="email" name="guardianEmail" placeholder="grownup@email.com" required></label>
+        <label><span>CHOOSE A MISSION</span><select name="mission" required><option value="">Pick a mission</option><option>10-Minute Dance Break</option><option>Neighborhood Quest</option><option>Floor Is Lava: IRL</option><option>Surprise Me</option></select></label>
+        <label><span>TEAM SIZE</span><select name="teamSize" required><option value="">Choose one</option><option>Just me</option><option>2 players</option><option>3–5 players</option><option>6+ players</option></select></label>
+        <label class="wide check-label"><input type="checkbox" required><span>I have permission from my parent or guardian to join.</span></label>
+        <button class="submit-signup" type="submit">SAVE MY SPOT <span>→</span></button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-logo"><span class="swoosh">✓</span> MOVE YOUR WAY</div>
+    <p>NO WRONG MOVES. JUST YOUR MOVES.</p>
+    <a href="#top">BACK TO TOP ↑</a>
+  </footer>
+
+  <dialog id="moveDialog">
+    <button class="close-dialog" aria-label="Close">×</button>
+    <div class="dialog-level" id="dialogLevel"></div>
+    <div class="dialog-icon" id="dialogIcon"></div>
+    <h2 id="dialogTitle"></h2>
+    <p id="dialogDescription"></p>
+    <div class="timer-box"><span>YOUR QUEST</span><strong id="dialogQuest"></strong></div>
+    <button class="start-btn" id="startBtn">START MOVE <span>▶</span></button>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
